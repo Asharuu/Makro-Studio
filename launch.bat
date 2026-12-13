@@ -1,7 +1,10 @@
 @echo off
 cd /d "%~dp0"
-if exist ".venv\Scripts\pythonw.exe" (
-    start "" ".venv\Scripts\pythonw.exe" -m makro_studio.main
+if exist "MakroStudio.exe" (
+    start "" "MakroStudio.exe"
+) else if exist "target\release\makro-studio.exe" (
+    start "" "target\release\makro-studio.exe"
 ) else (
-    ".venv\Scripts\python.exe" -m makro_studio.main
+    echo MakroStudio.exe tidak ditemukan. Jalankan: cargo build --release
+    pause
 )

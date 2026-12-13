@@ -7,14 +7,14 @@
 **Otomasi desktop tanpa bloatware, tanpa lag mouse, dan presisi waktu sub-milidetik.**
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/Asharuu/Makro-Studio)
-[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
-[![UI Framework](https://img.shields.io/badge/UI-PySide6%20%2F%20Qt6-41CD52?style=flat-square&logo=qt&logoColor=white)](https://pypi.org/project/PySide6/)
-[![Tests](https://img.shields.io/badge/Tests-27%20Passed-brightgreen?style=flat-square)](tests/)
+[![Rust](https://img.shields.io/badge/Rust-2024%20Edition-DEA584?style=flat-square&logo=rust&logoColor=black)](Cargo.toml)
+[![UI Framework](https://img.shields.io/badge/UI-egui%20%2F%20eframe-2563EB?style=flat-square)](Cargo.toml)
+[![Tests](https://img.shields.io/badge/Tests-9%20Passed-brightgreen?style=flat-square)](tests/core_tests.rs)
 [![License](https://img.shields.io/badge/License-MIT-f4c430?style=flat-square)](LICENSE)
 
 **[Fitur Utama](#fitur-utama) · [Tutorial & Cara Penggunaan](#tutorial--cara-penggunaan) · [Shortcut & Kontrol](#shortcut--tabel-kontrol) · [Arsitektur & Performa](#arsitektur--performa) · [FAQ](#faq)**
 
-<code>launch.bat</code>
+<code>MakroStudio.exe</code> · <code>cargo build --release</code>
 
 </div>
 
@@ -38,15 +38,16 @@
 
 Panduan langkah demi langkah menggunakan seluruh fitur Makro Studio.
 
-### 1. Menjalankan Aplikasi
+### 1. Menjalankan & Build Aplikasi
 Pilih salah satu cara berikut untuk membuka aplikasi:
-- **Desktop Shortcut**: Klik dua kali ikon **Makro Studio** di Desktop.
-- **Batch Launcher**: Masuk ke folder proyek lalu klik dua kali [`launch.bat`](launch.bat) (otomatis menjalankan `pythonw.exe` di latar belakang tanpa jendela CMD hitam).
-- **Terminal (Pengembang)**:
+- **Standalone Executable**: Klik dua kali `MakroStudio.exe` (atau ikon **Makro Studio** di Desktop) — tanpa perlu instal Python atau runtime tambahan.
+- **Batch Launcher**: Masuk ke folder proyek lalu klik dua kali [`launch.bat`](launch.bat).
+- **Build dari Source (Rust 2024)**:
   ```powershell
-  cd D:\Application\Makro\MakroStudio
-  .\.venv\Scripts\python.exe -m makro_studio.main
+  cargo test
+  cargo build --release
   ```
+  Binary hasil build berada di `target/release/makro-studio.exe` (dioptimasi dengan `opt-level = "z"`, `lto = "fat"`, `panic = "abort"`, dan `strip = true` agar ukuran file sangat ringkas).
 *(Tips: Jika shortcut desktop terhapus, klik dua kali [`create_desktop_shortcut.bat`](create_desktop_shortcut.bat) untuk membuatnya kembali secara otomatis).*
 
 ---
@@ -151,7 +152,7 @@ Jika terjadi kesalahan konfigurasi, makro mengklik di luar kendali, atau perulan
 
 ## Arsitektur & Performa
 
-Makro Studio dirancang dengan standar performa ketat untuk menghindari masalah klasik aplikasi otomasi Python:
+Makro Studio v2.0 ditulis 100% dalam **Pure Rust** dengan Win32 API native (`windows-sys`) dan GUI immediate-mode (`egui`/`eframe`) untuk ukuran minimal dan latensi ultra-rendah:
 
 1. **Dynamic On-Demand Low-Level Hooking**:
    - Banyak recorder pihak ketiga memasang hook `WH_MOUSE_LL` secara permanen, mencegat ribuan event mouse gaming (1000Hz) per detik dan menyebabkan kursor tersendat (*mouse lag*).
